@@ -211,6 +211,7 @@ detail中可包括以下参数{nickname：'',avatar:'', tel: '', email:''}
 
 
 
+
 ### 产品（项目）列表
 
 URL: `/project/list`
@@ -222,30 +223,64 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 参数
 
 | 参数名称       | 说明       |
-| --| ---   |
+| page_size| 单页条数非必要   |
+| page| 取第几页非必要   |
+| pub_count| 要获取的公开产品条数（），非必要   |
+| ee_count| 要获取的私有产品条数，非必要   |
 
+         *  page_size: 一页多少条信息（默认20），page: 获取第几页的信息（默认 1），
+         *  pub_count:需要获取的公有产品数（默认 10）， ee_count:需要获取的私有产品数（默认 10）
+         *  因现有的接口公开产品跟私有产品是分开获取的，如果列表需要同时分列出两者，则一样区 10 条再按时间排序，如果上面
+         *  pub_count + ee_count 应该等于 page_size，前两者如果有一个为 0 时则不进行该类的查询，例如：发现返回的数据已经
+         *  不足，说明该类的数据已经没有更多了，则可以传入 0,表示不再提取该类的数据
 返回值
 
 ```text
 {
     "code": 0,    //错误号，0表示请求成功，非0表示失败
     "msg": "succ"，  // 失败有具体错误说明   
+    ee_pro_count：ee_pro_count，// 本次获取到的实际私有产品数量
+    pub_pro_count： pub_pro_count，// 本次获取到的实际公开产品数量
     data_count:2，
     info:"testAPI"，
     page_size:20，
     status:"success"，
     total_count:"2" ,
-    data: [{
+    data: [{// 公开产品
          "id": 1407,
       "title": "又是一个产品",
-      "device_count": 0,
-      "app_count": "0",
-      "apikey_count": 1,
-      "total_trigger": 0
-    },{}...]  // 产品详细信息
+      "device_count": 0,  // 设备总数
+      "app_count": "0",  // 应用数
+      "apikey_count": 1,  // appkey数
+      "total_trigger": 0 // 触发器数
+    },{        //  私有的产品有 特定的countsData 属性，可用来判断是否是私有产品
+      "countsData": {  // 统计信息
+        "member": {  // 团队成员数
+          "total": 2
+        },
+        "event": {  // 事件
+          "total": 0,
+          "new_today": 0,
+          "new_yestoday": 0
+        },
+        "device": {  // 设备
+          "total": 0,
+          "new_today": 0,
+          "new_yestoday": 0,
+          "online": 0
+        },
+        "sensordata": { // 传感器
+          "total": 0,
+          "new_today": 0,
+          "new_yestoday": 0
+        }
+      },
+       "id": 1407,
+       name:"私有的产品"
+
+    }...]  // 产品详细信息
 }
 ```
-
 
 
 ### 我的收藏列表
