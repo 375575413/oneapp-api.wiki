@@ -50,6 +50,7 @@ METHOD: POST
 | username      | 用户名 |
 | password      | 密码 |
 | user_type     | 用户类型 1：个人，2： 企业|
+| smsCode       | 验证码 |
 | company_name  | 公司名（仅企业注册需要）|
 | company_contacter| 企业联系人（仅企业注册需要）|
 | company_tel| 企业联系电话（仅企业注册需要）|
