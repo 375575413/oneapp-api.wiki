@@ -50,7 +50,7 @@ METHOD: POST
 | username      | 用户名 |
 | password      | 密码 |
 | user_type     | 用户类型 1：个人，2： 企业|
-| smsCode       | 验证码 |
+| smsCode      | 验证码 |
 | company_name  | 公司名（仅企业注册需要）|
 | company_contacter| 企业联系人（仅企业注册需要）|
 | company_tel| 企业联系电话（仅企业注册需要）|
@@ -348,7 +348,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 }
 ```
 
-### 公开应用列表
+### 发现应用列表
 
 URL: `/discover/app`
 
@@ -398,7 +398,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 }
 ```
 
-### 公开应用列表详情
+### 发现应用列表详情
 
 URL: `/discover/appview`
 
@@ -445,7 +445,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 }
 ```
 
-### 公开应用评论详情
+### 发现应用评论详情
 
 URL: `/discover/comment`
 
@@ -510,7 +510,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 }
 ```
 
-### 公开应用增加评论
+### 发现应用评论增加
 
 URL: `/discover/commentadd`
 
@@ -567,8 +567,268 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 }
 ```
 
+### 私有产品-设备列表 
 
-### 私有产品-设备事件列表
+对应功能：[产品列表（主页）-> 产品--私有 -> 产品-设备（私有）]
+
+URL: `/private/product/device`
+
+METHOD: GET
+
+header：{token: '登录时返回的 token，附带在 header 里面作为登录凭证'}
+
+参数
+
+| 参数名称  | 说明 |
+| ------------- | :-----:      |
+| product_id  | 私有产品ID，必须 |
+| limit | 最大查询数量，默认20 |
+
+返回值
+
+```text
+{
+  "code": 0,    //错误号，0表示请求成功，非0表示失败
+  "msg": "succ",  // 失败有具体错误说明  
+  "product": { // 产品信息
+    "id": 1429,               //产品ID
+    "name": "汽车净化系统",  // 产品名称
+    "description": "自动净化车内环境", //描述
+    "status": "UNVERIFIED",
+    "favourite": false,
+    "process": 1,
+    "category": "E0107",
+    "industry": 2,
+    "os": "Android",
+    "carrier": "1",
+    "connection": 1,
+    "protocol": 1,
+    "rgcode": "NEIY2eJnXftqdBiq",
+    "sb_rgcode": "SEycdpYm9SZjKOJd",
+    "device_current_count": 1,
+    "device_limit_count": 5000,
+    "group_count": 0,
+    "created_time": "2017-01-05 10:53:48" //创建时间
+  },
+  "data": [
+    {
+      "online": false,   //是否在线
+      "device_id": 225106,   //设备ID
+      "modified_time": "2017-01-12 10:30:39",  // 更新时间
+      "registered_time": "2017-01-06 09:45:51"  // 注册时间
+    },
+    ..........
+  ],
+  "limit": 20,   //列表最大返回数量
+  "data_count": 5  //返回列表数量
+}
+```
+
+### 私有产品-设备详情 
+
+对应功能：[产品列表（主页）-> 产品--私有 -> 产品-设备（私有）-> 设备资料（私有）]
+
+[设备档案]没有独立接口，设备详情中一起返回了
+
+URL: `/private/product/device/detail`
+
+METHOD: GET
+
+header：{token: '登录时返回的 token，附带在 header 里面作为登录凭证'}
+
+参数
+
+| 参数名称  | 说明 |
+| ------------- | :-----:      |
+| product_id  | 私有产品ID，必须 |
+| device_id  | 设备ID，必须 |
+| page | 设备通知当前页, 默认1 |
+| page_size | 每一页通知查询的数量，默认20 |
+
+设备档案全部获取；默认设备通知获取前20条，分页信息为page=1, per_page=20，更多设备通知使用通知接口获取。
+
+返回值
+
+```text
+{
+  "code": 0,    //错误号，0表示请求成功，非0表示失败
+  "msg": "succ",  // 失败有具体错误说明  
+  "device": {     //设备信息
+    "online": true,  //是否在线
+    "modify_time": "2017-01-12 09:04:04",  //变更时间
+    "created_time": "2017-01-06 09:45:51", //接入时间
+    "device_id": "225106"  //设备ID
+  },
+  "profile": {  //设备档案
+    "schema": {
+      "name": "multevent", //档案名称
+      "type": "record",
+      "fields": [    //档案属性
+        {
+          "name": "mult1",  //属性名称
+          "type": "string", //属性类型
+          "unit": "kg",     //单位
+          "range_desc": "大于10", //取值说明
+          "func_desc": "测试多个属性" //功能说明
+        },
+        {
+          "name": "mult2",
+          "type": "int",
+          "min": "1",
+          "max": "100000",  //最小值, 当类型为 int|long|double 时返回
+          "unit": "米",     //最小值, 当类型为 int|long|double 时返回
+          "range_desc": "1-100000",
+          "func_desc": "测试多个属性"
+        }
+      ],
+      "namespace": "com.onenet.regina.p1429.t0"
+    },
+    "body": {  // 属性值
+      "mult1": "10",
+      "mult2": 20
+    },
+    "schema_id": 1896
+  },
+  "notification": {  // 设备通知
+    "items": [
+      {
+        "uuid": "a8bff00d-74d1-4079-92ad-57e0a4a5b84a",  //通知UUID
+        "created_time": "2017-01-12 14:24:59",       //创建或发送时间
+        "acked_time": "2017-01-12 14:25:05",         //
+        "confirm_time": null                         // 确认时间
+      },
+      ......
+    ],
+    "total_count": 6,
+    "data_count": 6,
+    "page": 1,
+    "page_size": 20
+  }
+}
+```
+
+### 私有产品-设备通知列表 
+
+对应功能：[产品列表（主页）-> 产品--私有 -> 产品-设备（私有）-> 设备资料（私有）]
+
+[设备资料（私有）]中的[设备通知]分页查询接口
+
+URL: `/private/product/device/notification`
+
+METHOD: GET
+
+header：{token: '登录时返回的 token，附带在 header 里面作为登录凭证'}
+
+参数
+
+| 参数名称  | 说明 |
+| ------------- | :-----:      |
+| product_id  | 私有产品ID，必须 |
+| device_id  | 设备ID，必须 |
+| page | 当前页, 默认1 |
+| page_size | 每一页查询的数量，默认20 |
+
+返回值
+
+```text
+{
+  "code": 0,    //错误号，0表示请求成功，非0表示失败
+  "msg": "succ",  // 失败有具体错误说明  
+  "device": {     //设备信息
+    "online": true,  //是否在线
+    "modify_time": "2017-01-12 09:04:04",  //变更时间
+    "created_time": "2017-01-06 09:45:51", //接入时间
+    "device_id": "225106"  //设备ID
+  },
+  "data": {
+    "items": [
+      {
+        "uuid": "2720fd81-96d2-40c0-8a14-aaa1816dc04c",  //通知UUID
+        "created_time": "2017-01-11 15:26:23",      //创建或发送时间
+        "acked_time": "2017-01-11 15:26:34",        //
+        "confirm_time": null                        //确认时间
+      },
+      ......
+    ],
+    "total_count": 3,
+    "data_count": 3,
+    "page": 1,
+    "page_size": 20
+  }	
+}
+```
+
+### 私有产品-设备通知详情  
+
+对应功能：[产品列表（主页）-> 产品--私有 -> 产品-设备（私有）-> 设备资料（私有）-> 设备通知]
+
+URL: `/private/product/device/notification/detail`
+
+METHOD: GET
+
+header：{token: '登录时返回的 token，附带在 header 里面作为登录凭证'}
+
+参数
+
+| 参数名称  | 说明 |
+| ------------- | :-----:      |
+| product_id  | 私有产品ID，必须 |
+| device_id  | 设备ID，必须 |
+| notification_uuid  | 通知UUID，必须 |
+
+返回值
+
+```text
+{
+  "code": 0,    //错误号，0表示请求成功，非0表示失败
+  "msg": "succ",  // 失败有具体错误说明  
+  "device": {     //设备信息
+    "online": true,  //是否在线
+    "modify_time": "2017-01-12 09:04:04",  //变更时间
+    "created_time": "2017-01-06 09:45:51", //接入时间
+    "device_id": "225106"  //设备ID
+  },
+  "data": {
+    "schema": { //模型
+      "name": "multnotice",   // 通知名称
+      "type": "record",
+      "fields": [ //属性列表
+        {
+          "name": "multnotice1", //属性名称
+          "type": "string",      //属性类型，不能为空
+          "unit": "m",           //单位
+          "range_desc": "mmmm",  //取值说明
+          "func_desc": "mmmmm"   //功能说明
+        },
+        {
+          "name": "multnotice2",
+          "type": [
+            "null",  // 属性可以为空
+            "int"    // 属性类型
+          ],
+          "min": "1",       // 最小值, 当类型为 int|long|double 时返回
+          "max": "100000",  // 最大值, 当类型为 int|long|double 时返回
+          "unit": "cm",
+          "range_desc": "mmmmm",
+          "func_desc": "mmmmm"
+        }
+      ],
+      "namespace": "com.onenet.regina.p1429.t3"
+    },
+    "body": {  //通知属性值
+      "multnotice1": "23",
+      "multnotice2": {
+        "int": 25
+      }
+    },
+    "schema_id": 1898
+  }
+}
+```
+
+### 私有产品-设备事件列表  
+
+对应功能：[产品列表（主页）-> 产品--私有 -> 产品-设备（私有）-> 设备事件]
 
 URL: `/private/product/device/event`
 
@@ -618,6 +878,8 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 ```
 
 ### 私有产品-设备事件详情
+
+对应功能：[产品列表（主页）-> 产品--私有 -> 产品-设备（私有）-> 设备事件 -> 设备事件（私有）]
 
 URL: `/private/product/device/event/detail`
 
@@ -683,7 +945,11 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 }
 ```
 
-### 私有产品-产品全部事件列表
+### 私有产品-产品全部事件列表  
+
+对应功能：[产品列表（主页）-> 产品--私有 -> 产品-事件]
+
+详情使用设备事件详情的接口
 
 URL: `/private/product/event`
 
@@ -745,7 +1011,11 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 }
 ```
 
-### 私有产品-设备传感器上报数据列表
+### 私有产品-设备传感器上报数据列表  
+
+对应功能：[产品列表（主页）-> 产品--私有 -> 产品-设备（私有）-> 传感器数据]
+
+传感器数据包含在传感器数据列表里，没有独立的查询接口
 
 URL: `/private/product/device/sensordata`
 
@@ -822,7 +1092,11 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 }
 ```
 
-### 私有产品-产品所有传感器上报数据
+### 私有产品-产品所有传感器上报数据  
+
+对应功能：[产品列表（主页）-> 产品--私有 -> 产品-传感器] 
+
+[设备传感器（私有）]需要的数据包含在传感器上报数据里，没有独立查询接口。
 
 URL: `/private/product/sensordata`
 
@@ -910,9 +1184,11 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 }
 ```
 
-### 私有产品-设备列表
+### 私有产品-产品团队成员  
 
-URL: `/private/product/device`
+对应功能：[产品列表（主页）-> 产品--私有 -> 产品-团队]
+
+URL: `/private/product/member_list`
 
 METHOD: GET
 
@@ -923,7 +1199,8 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 | 参数名称  | 说明 |
 | ------------- | :-----:      |
 | product_id  | 私有产品ID，必须 |
-| limit | 最大查询数量，默认20 |
+| page | 当前页, 默认1 |
+| page_size | 每一页查询的数量，默认20 |
 
 返回值
 
@@ -951,207 +1228,111 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
     "group_count": 0,
     "created_time": "2017-01-05 10:53:48" //创建时间
   },
-  "data": [
-    {
-      "online": false,   //是否在线
-      "device_id": 225106,   //设备ID
-      "modified_time": "2017-01-12 10:30:39",  // 更新时间
-      "registered_time": "2017-01-06 09:45:51"  // 注册时间
-    },
-    ..........
-  ],
-  "limit": 20,   //列表最大返回数量
-  "data_count": 5  //返回列表数量
-}
-```
-
-### 私有产品-设备详情
-
-URL: `/private/product/device/detail`
-
-METHOD: GET
-
-header：{token: '登录时返回的 token，附带在 header 里面作为登录凭证'}
-
-参数
-
-| 参数名称  | 说明 |
-| ------------- | :-----:      |
-| product_id  | 私有产品ID，必须 |
-| device_id  | 设备ID，必须 |
-| page | 设备通知当前页, 默认1 |
-| page_size | 每一页通知查询的数量，默认20 |
-
-设备档案全部获取；默认设备通知获取前20条，分页信息为page=1, per_page=20，更多设备通知使用通知接口获取。
-
-返回值
-
-```text
-{
-  "code": 0,    //错误号，0表示请求成功，非0表示失败
-  "msg": "succ",  // 失败有具体错误说明  
-  "device": {     //设备信息
-    "online": true,  //是否在线
-    "modify_time": "2017-01-12 09:04:04",  //变更时间
-    "created_time": "2017-01-06 09:45:51", //接入时间
-    "device_id": "225106"  //设备ID
-  },
-  "profile": {  //设备档案
-    "schema": {
-      "name": "multevent", //档案名称
-      "type": "record",
-      "fields": [    //档案属性
-        {
-          "name": "mult1",  //属性名称
-          "type": "string", //属性类型
-          "unit": "kg",     //单位
-          "range_desc": "大于10", //取值说明
-          "func_desc": "测试多个属性" //功能说明
-        },
-        {
-          "name": "mult2",
-          "type": "int",
-          "min": "1",
-          "max": "100000",  //最小值, 当类型为 int|long|double 时返回
-          "unit": "米",     //最小值, 当类型为 int|long|double 时返回
-          "range_desc": "1-100000",
-          "func_desc": "测试多个属性"
-        }
-      ],
-      "namespace": "com.onenet.regina.p1429.t0"
-    },
-    "body": {  // 属性值
-      "mult1": "10",
-      "mult2": 20
-    },
-    "schema_id": 1896
-  },
-  "notification": {  // 设备通知
+  "data": {
     "items": [
       {
-        "uuid": "a8bff00d-74d1-4079-92ad-57e0a4a5b84a",  //通知UUID
-        "created_time": "2017-01-12 14:24:59",       //创建或发送时间
-        "acked_time": "2017-01-12 14:25:05",         //
-        "confirm_time": null                         // 确认时间
+        "user_id": 37564,   //用户ID
+        "role": "ADMIN",    //角色
+        "accepted": true,
+        "data": {
+          "id": 37564,
+          "username": "yuz",               //用户名
+          "email": "zhuchunyu_14a@163.com", //邮箱
+          "tel": null,
+          "tel_app": null,
+          "nickname": "google",           //昵称
+          "avatar": "http://www.onenetv3.com/passport/static/files/image_cliper/default-200.jpg",
+          "user_type": 1,
+          "status": "{\"APP\": 0, \"ONENET\": 0}",
+          "tags": "[]",
+          "detail": "{\"addr\": \"无\", \"user_addr\": \"重庆市 江北区\"}",
+          "reg_time": "2017-01-05 10:38:11",
+          "reg_ip": "192.168.8.57",
+          "reg_from": 1,
+          "reg_way": 2,
+          "last_login_time": null,
+          "last_login_ip": null,
+          "find_skey": null,
+          "find_time": null,
+          "uc_id": 37564
+        }
       },
-      ......
+	  ......
     ],
-    "total_count": 6,
-    "data_count": 6,
-    "page": 1,
-    "page_size": 20
+	"total_count": 2,  //团队成员数据列表总数
+    "data_count": 2,   //返回列表数
+    "page": 1,         //当前页
+    "page_size": 20    //页大小
   }
 }
 ```
 
-### 私有产品-设备通知列表
+### 产品详情-公有产品  
 
-URL: `/private/product/device/notification`
+URL : '/project/detail'      
 
-METHOD: GET
-
-header：{token: '登录时返回的 token，附带在 header 里面作为登录凭证'}
+METHOD : GET
 
 参数
 
-| 参数名称  | 说明 |
-| ------------- | :-----:      |
-| product_id  | 私有产品ID，必须 |
-| device_id  | 设备ID，必须 |
-| page | 当前页, 默认1 |
-| page_size | 每一页查询的数量，默认20 |
+|  参数名称 | 说明 |
+| --- | --- |
+| pid | 产品id（必须）|
 
 返回值
-
 ```text
 {
-  "code": 0,    //错误号，0表示请求成功，非0表示失败
-  "msg": "succ",  // 失败有具体错误说明  
-  "device": {     //设备信息
-    "online": true,  //是否在线
-    "modify_time": "2017-01-12 09:04:04",  //变更时间
-    "created_time": "2017-01-06 09:45:51", //接入时间
-    "device_id": "225106"  //设备ID
-  },
-  "data": {
-    "items": [
-      {
-        "uuid": "2720fd81-96d2-40c0-8a14-aaa1816dc04c",  //通知UUID
-        "created_time": "2017-01-11 15:26:23",      //创建或发送时间
-        "acked_time": "2017-01-11 15:26:34",        //
-        "confirm_time": null                        //确认时间
-      },
-      ......
-    ],
-    "total_count": 3,
-    "data_count": 3,
-    "page": 1,
-    "page_size": 20
+    "code": 0,　　//错误号，0表示请求成功，非0表示失败
+    "msg": "验证信息发送成功"　 // 失败有具体错误说明
+    "data": {
+        "info": {
+            "pid": 123,　　//产品id
+            "proj_name": "产品名",　　//产品名
+            "reg_code": "FDSJKGREG",　　//产品注册码
+            "master_key": "GFSDGFDGER",　　//产品masterkey
+            "industry": "行业",　　//产品属于哪个行业
+            "category": "分类>分类",　　//产品所属分类
+            "desc": "简介"  //产品简介
+        },
+        "tech_info": {
+            "system": "Linux",   //操作系统
+            "carrier": "移动",   //网络运营商
+            "connection": "WIFI",   //联网方式
+            "protocol": "HTTP",   //接入设备方式
+        }
+    }
 }
 ```
+### 产品列表-公有产品
 
-### 私有产品-设备通知详情
+URL : '/device/list'
 
-URL: `/private/product/device/notification/detail`
+METHON : GET
 
-METHOD: GET
-
-header：{token: '登录时返回的 token，附带在 header 里面作为登录凭证'}
-
-参数
-
-| 参数名称  | 说明 |
-| ------------- | :-----:      |
-| product_id  | 私有产品ID，必须 |
-| device_id  | 设备ID，必须 |
-| notification_uuid  | 通知UUID，必须 |
+| 参数名称 | 说明 |
+| --- | --- |
+| pid | 产品id(必须) |
+| page | 分页参数，默认为1（可选）|
+| page_size | 分页大小，默认为10（可选）|
 
 返回值
-
 ```text
 {
-  "code": 0,    //错误号，0表示请求成功，非0表示失败
-  "msg": "succ",  // 失败有具体错误说明  
-  "device": {     //设备信息
-    "online": true,  //是否在线
-    "modify_time": "2017-01-12 09:04:04",  //变更时间
-    "created_time": "2017-01-06 09:45:51", //接入时间
-    "device_id": "225106"  //设备ID
-  },
-  "data": {
-    "schema": { //模型
-      "name": "multnotice",   // 通知名称
-      "type": "record",
-      "fields": [ //属性列表
-        {
-          "name": "multnotice1", //属性名称
-          "type": "string",      //属性类型，不能为空
-          "unit": "m",           //单位
-          "range_desc": "mmmm",  //取值说明
-          "func_desc": "mmmmm"   //功能说明
-        },
-        {
-          "name": "multnotice2",
-          "type": [
-            "null",  // 属性可以为空
-            "int"    // 属性类型
-          ],
-          "min": "1",       // 最小值, 当类型为 int|long|double 时返回
-          "max": "100000",  // 最大值, 当类型为 int|long|double 时返回
-          "unit": "cm",
-          "range_desc": "mmmmm",
-          "func_desc": "mmmmm"
-        }
-      ],
-      "namespace": "com.onenet.regina.p1429.t3"
-    },
-    "body": {  //通知属性值
-      "multnotice1": "23",
-      "multnotice2": {
-        "int": 25
-      }
-    },
-    "schema_id": 1898
-  }
+   "code": 0,　　//错误号，0表示请求成功，非0表示失败
+   "msg": "验证信息发送成功"　 // 失败有具体错误说明
+   "data": {
+           "device": [
+               {
+                   "did": 123,　　//设备id
+                   "device_name": "设备名",   //设备名
+                   "thumb": "http://xxxx",   //设备logo地址
+               },{}...
+           ]
+           "page_info": {
+               "page": 1,  //当前页码
+               "page_size": 10,  //当前分页大小
+               "total_count": 666   //总数
+           }
+       }
 }
 ```
