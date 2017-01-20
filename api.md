@@ -362,6 +362,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 | ------------- | :-----:      |
 | page  | 分页数，可选 |
 | page_size | 每页显示记录数，可选(默认20条) |
+| uid |查询用户ID，可选|
 
 返回值
 
@@ -434,12 +435,13 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
          "uc_id": 37554,      //用户编号
          "username": "摩*豆豆豆",  //用户名
          "avatar": "http://www.onenetv3.com/passport/static/files/image_cliper/default-200.jpg" //头像信息
+         "summary":  'asd asd ' //个人描述
        },
        "compraise_info": {
          "favo_count": 2,     //收藏数
          "has_favo": 0,       //当前用户是否收藏
          "praise_count": 0,   //点赞数
-         "has_prais": 0,      //当前用户是否点赞
+         "has_praise": 0,      //当前用户是否点赞
          "comment_count": 0   //评论数
       }
     }  // 详细信息
@@ -486,27 +488,16 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
           "remote_ip": "192.168.5.9",      //评论人IP地址
           "create_time": "2015-08-05 15:02:31",  //创建日期
           "status": 10,  //评论状态
-          "praise_count": 0  //点赞次数
-          "praise_check":0   //当前用户是否点赞
+          "praise_count": 0,  //点赞次数
+          "praise_check":0,   //当前用户是否点赞
+          "user":{  //评论用户信息
+             "uid": 39,  //用户编号
+             "user_type": 1,  //用户类型
+             "nickname": "养猪**", //用户昵称
+             "avatar": "http://www.onenetv3.com/passport/static/files/image_cliper/default-200.jpg" //用户头像
+         }
        },{}......
-      ],
-      "ref_data": {   //关联的评论信息
-        "187": {
-          "id": 187,   //评论编号
-          "uid": 37556, //用户编号
-          "content": "nm", //评论内容
-          "status": 10,  //评论状态
-          "create_time": "2015-08-05 15:02:03" //创建时间
-        },{}.....
-      },
-      "user_data": { //用户信息
-        "39": {   
-          "uid": 39,  //用户编号
-          "user_type": 1,  //用户类型
-          "nickname": "养猪**", //用户昵称
-          "avatar": "http://www.onenetv3.com/passport/static/files/image_cliper/default-200.jpg" //用户头像
-        },{}......
-      }
+      ],    
     }
 }
 ```
@@ -539,6 +530,105 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 }
 ```
 
+### 点赞
+
+URL: `/praise/add`
+
+METHOD: post
+
+header：{token: '登录时返回的 token，附带在 header 里面作为登录凭证'}
+
+参数
+
+| 参数名称  | 说明 |
+| ------------- | :-----:      |
+| obj_id  | 点赞的应用（设备、评论）ID，必填 |
+| obj_type | 点赞类型,必填（设备点赞 1 应用点赞2 案例点赞3 评论点赞4）|
+
+
+返回值
+
+```text
+{
+    "code": 0,    //错误号，0表示请求成功，非0表示失败
+    "msg": "succ"，  // 失败有具体错误说明  
+}
+```
+
+### 取消点赞
+
+URL: `/praise/cancel`
+
+METHOD: post
+
+header：{token: '登录时返回的 token，附带在 header 里面作为登录凭证'}
+
+参数
+
+| 参数名称  | 说明 |
+| ------------- | :-----:      |
+| obj_id  | 取消点赞的应用（设备、评论）ID，必填 |
+| obj_type | 取消点赞类型,必填（设备点赞 1 应用点赞2 案例点赞3 评论点赞4）|
+
+
+返回值
+
+```text
+{
+    "code": 0,    //错误号，0表示请求成功，非0表示失败
+    "msg": "succ"，  // 失败有具体错误说明  
+}
+```
+
+### 收藏
+
+URL: `/favorite/add`
+
+METHOD: post
+
+header：{token: '登录时返回的 token，附带在 header 里面作为登录凭证'}
+
+参数
+
+| 参数名称  | 说明 |
+| ------------- | :-----:      |
+| obj_id  | 收藏的应用（设备）ID，必填 |
+| obj_type | 点赞类型,必填（设备收藏 1 应用收藏2）|
+| proj_id |项目ID，只有收藏设备才需要|
+
+返回值
+
+```text
+{
+    "code": 0,    //错误号，0表示请求成功，非0表示失败
+    "msg": "succ"，  // 失败有具体错误说明  
+}
+```
+
+###取消收藏
+
+URL: `/favorite/cancel`
+
+METHOD: post
+
+header：{token: '登录时返回的 token，附带在 header 里面作为登录凭证'}
+
+参数
+
+| 参数名称  | 说明 |
+| ------------- | :-----:      |
+| obj_id  | 收藏的应用（设备）ID，必填 |
+| obj_type | 点赞类型,必填（设备收藏 1 应用收藏2）|
+| proj_id |项目ID，只有收藏设备才需要|
+
+返回值
+
+```text
+{
+    "code": 0,    //错误号，0表示请求成功，非0表示失败
+    "msg": "succ"，  // 失败有具体错误说明  
+}
+```
 
 ### 用户反馈
 
@@ -1420,16 +1510,49 @@ METHOD : GET
 }
 ```
 
-### 设备详情-公有产品
+### 设备关联应用-公有产品
 
-URL : `/device/detail`
+URL : `/device/refapp` 
+
+METHODM : GET
+
+| 参数名称 | 说明 |
+| --- | --- |
+| did | 设备id(必须) |
+| page | 分页参数，默认为1（可选）|
+| page_size | 分页大小，默认为10（可选）|
+
+返回值
+```text
+{
+     "code": 0,　　//错误号，0表示请求成功，非0表示失败
+     "msg": "验证信息发送成功"　 // 失败有具体错误说明
+         "data": {
+             "refapp": [
+                 {
+                     "app_id": 11, //应用id
+                     "app_name": "应用名称",
+                 },{...}...
+             ],
+             "page_info": {
+                 "page": 1,   //当前页码
+                 "page_size": 10,   //当前分也大小
+                 "total_count": 666 //总数
+             }
+             
+         }
+}
+```
+
+### 应用详情-公有产品
+
+URL : `/app/detail`
 
 METHOD : GET
 
 | 参数名称 | 说明 |
 | --- | --- |
-| pid | 产品id(必须) |
-| did | 设备id(必须) |
+| app_id | 应用id(必须) |
 
 返回值
 ```text
@@ -1437,18 +1560,75 @@ METHOD : GET
     "code": 0,　　//错误号，0表示请求成功，非0表示失败
     "msg": "验证信息发送成功"　 // 失败有具体错误说明
     "data": {
-            "did": 123,   //设备id
-            "device_name": "设备名",  //设备名
-            "thumb": "http://xxxx", //设备logo地址
-            "create_time": "2016-01-01", //创建时间
-            "protocol": "HTTP",  //接入方式
-            "point_count": 666, //数据点总数
-            "point_count_yesterday": 22, //昨日数据点数量
-            "location":{    //设备地址
-                "lat": 17.609991828964787,
-                "lon": 177.03402996826173
-            },
-            "tags":[ "天上的" , "飞的" ]    //设备标签
+            "app_id": 1234,  //应用id
+            "app_name": "应用名称",  //应用名称
+            "description": "xxxx",   //应用介绍
+            "logo_path": "",  //应用Logo地址
         }
+}
+```
+
+### 设备数据流
+
+URL : `/device/datastream`
+
+METHON : GET
+
+| 参数名称 | 说明 |
+| --- | --- |
+| pid | 产品id(必须) |
+| did | 设备id(必须) |
+| page | 分页参数，默认为1（可选） |
+| page_size | 分页大小，默认为10 |
+
+返回值
+```text
+{
+    "code": 0,　　//错误号，0表示请求成功，非0表示失败
+    "msg": "验证信息发送成功"　 // 失败有具体错误说明
+    "data": {
+            "datastream": [
+                {
+                    "id": "streamxxxx", //数据流id
+                },{}....
+            ],
+            "page_info": {
+                "page": 1,  //当前页码
+                "page_size": 10,  //当前分页大小
+                "total_count": 666   //总数
+            }
+        }
+}
+```
+
+### 公有产品数据流
+
+URL : `/datastream/list`
+
+METHOD : GET 
+
+| 参数名称 | 说明 |
+| --- | --- |
+| pid | 产品（必须） |
+| page | 分页参数，默认为1（可选） |
+| page_size | 分页大小，默认为10（可选） |
+
+返回值
+```text
+{
+    "code": 0,　　//错误号，0表示请求成功，非0表示失败
+    "msg": "验证信息发送成功"　 // 失败有具体错误说明
+    "data": {
+            "datastream": [
+                {
+                    "id": "streamxxxx", //数据流id
+                },{}....
+            ],
+            "page_info": {
+                "page": 1,  //当前页码
+                "page_size": 10,  //当前分页大小
+                "total_count": 666   //总数
+            }
+        }    
 }
 ```
