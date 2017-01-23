@@ -252,6 +252,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 参数
 
 | 参数名称       | 说明       |
+| keyWord| 产品名模糊查找非必要   |
 | page_size| 单页条数非必要   |
 | page| 取第几页非必要   |
 | pub_count| 要获取的公开产品条数（），非必要   |
