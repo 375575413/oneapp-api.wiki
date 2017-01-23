@@ -193,10 +193,10 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 
 参数
 
-| 参数名称       | 说明       |
-| nickname | 用户昵称    |
-| avatar | 头像路劲  |
-| detail | 详细    |
+| 参数名称       | 说明       | 
+| nickname      | 用户昵称    |
+| avatar        | 头像路劲  |
+| detail        | 详细    |
 
 detail中可包括以下参数{nickname：'',avatar:'', tel: '', email:''}
 
