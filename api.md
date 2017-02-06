@@ -193,10 +193,11 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 
 参数
 
-| 参数名称       | 说明       | 
-| nickname      | 用户昵称    |
-| avatar        | 头像路劲  |
-| detail        | 详细    |
+| 参数名称       | 说明       |
+| ------------- | :-----:    |
+| nickname | 用户昵称    |
+| avatar | 头像路劲  |
+| detail | 详细    |
 
 detail中可包括以下参数{nickname：'',avatar:'', tel: '', email:''}
 
@@ -252,11 +253,12 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 参数
 
 | 参数名称       | 说明       |
-| keyWord| 产品名模糊查找非必要   |
-| page_size| 单页条数非必要   |
-| page| 取第几页非必要   |
-| pub_count| 要获取的公开产品条数（），非必要   |
-| ee_count| 要获取的私有产品条数，非必要   |
+| ------------- | :-----:    |
+| keyWord | 产品名模糊查找非必要   |
+| page_size | 单页条数非必要   |
+| page | 取第几页非必要   |
+| pub_count | 要获取的公开产品条数（），非必要   |
+| ee_count | 要获取的私有产品条数，非必要   |
 
          *  page_size: 一页多少条信息（默认20），page: 获取第几页的信息（默认 1），
          *  pub_count:需要获取的公有产品数（默认 10）， ee_count:需要获取的私有产品数（默认 10）
@@ -325,6 +327,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 参数
 
 | 参数名称       | 说明       |
+| ------------- | :-----:    |
 | type| 收藏类型   |
 
 返回值
@@ -393,8 +396,8 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
          "comprai_info": {
             "praise_count": 0,   //点攒数
             "comment_count": 0,  //评论数
-            "has_praise": 0      //当前用户是否点赞
-            "favo_count": 0      //收藏数
+            "has_praise": 0      //当前用户是否点赞  0 未点赞 1 点赞
+            "favo_count": 0      //收藏数  0 未收藏 1 收藏
          }
     },{}...]
    }  // 详细信息
@@ -440,9 +443,9 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
        },
        "compraise_info": {
          "favo_count": 2,     //收藏数
-         "has_favo": 0,       //当前用户是否收藏
-         "praise_count": 0,   //点赞数
-         "has_praise": 0,      //当前用户是否点赞
+         "has_favo": 0,       //当前用户是否收藏 0 未收藏 1收藏
+         "praise_count": 0,   //点赞数  
+         "has_praise": 0,      //当前用户是否点赞 0 未点赞 1 点赞
          "comment_count": 0   //评论数
       }
     }  // 详细信息
@@ -490,7 +493,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
           "create_time": "2015-08-05 15:02:31",  //创建日期
           "status": 10,  //评论状态
           "praise_count": 0,  //点赞次数
-          "praise_check":0,   //当前用户是否点赞
+          "praise_check":0,   //当前用户是否点赞  0 未点赞 1点赞
           "user":{  //评论用户信息
              "uid": 39,  //用户编号
              "user_type": 1,  //用户类型
@@ -1386,6 +1389,54 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 }
 ```
 
+### 私有产品-产品列表
+
+对应功能：[产品列表（主页）-> 产品--私有]
+
+URL: `/private/product/list`
+
+METHOD: GET
+
+header：{token: '登录时返回的 token，附带在 header 里面作为登录凭证'}
+
+参数
+
+| 参数名称  | 说明 |
+| ------------- | :-----:      |
+| page | 设备通知当前页, 默认1 |
+| page_size | 每一页通知查询的数量，默认20 |
+
+返回值
+
+```text
+{
+  "code": 0,    //错误号，0表示请求成功，非0表示失败
+  "msg": "succ",  // 失败有具体错误说明  
+  "data": {
+    "items": [
+      {
+        "id": 1429,                       //产品ID
+        "name": "汽车净化系统",           //产品名称
+        "description": "自动净化车内环境", //产品描述
+        "status": "UNVERIFIED",        //产品状态
+        "favourite": false,
+        "process": 1,
+        "industry": 2,
+        "device_current_count": 2,
+        "device_limit_count": 5000,
+        "group_count": 0,
+        "created_time": "2017-01-05 10:53:48"
+      },
+      ......
+    ],
+    "total_count": 2,    //设备总数
+    "data_count": 2,     //返回设备数
+    "page": "1",         //当前页
+    "page_size": "20"    //分页大小
+  }
+}
+```
+
 ###  私有产品-产品详情
 
 URL : `/private/projInfo`
@@ -1725,5 +1776,38 @@ METHOD : GET
                 "total_count": 666   //总数
             }
         }    
+}
+```
+
+### 应用列表-公有产品
+
+URL : `/app/list`
+
+METHOD : GET 
+
+| 参数名称 | 说明 |
+| --- | --- |
+| pid | 产品id(必须) |
+| page | 分页参数，默认为1（可选） |
+| page_size | 分页大小，默认为20（可选） |
+
+返回值
+```text
+{
+    "code" : 0,　　//错误号，0表示请求成功，非0表示失败
+    "msg" : "succ"　 // 失败有具体错误说明
+    "data" : {
+        app_list :[
+        {
+            "id" : "8829",  //应用id
+            "name" : "dhasjkldjask" //应用名称
+        }{……}
+        ] ,
+        page_info : {
+            page : 1 ,   //当前页码
+            page_size : 20 , //当前分页大小
+            "total_count": "2"  //总数
+        }
+    }
 }
 ```
