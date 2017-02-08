@@ -285,31 +285,17 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
       "app_count": "0",  // 应用数
       "apikey_count": 1,  // appkey数
       "total_trigger": 0 // 触发器数
-    },{        //  私有的产品有 特定的countsData 属性，可用来判断是否是私有产品
-      "countsData": {  // 统计信息
-        "member": {  // 团队成员数
-          "total": 2
-        },
-        "event": {  // 事件
-          "total": 0,
-          "new_today": 0,
-          "new_yestoday": 0
-        },
-        "device": {  // 设备
-          "total": 0,
-          "new_today": 0,
-          "new_yestoday": 0,
-          "online": 0
-        },
-        "sensordata": { // 传感器
-          "total": 0,
-          "new_today": 0,
-          "new_yestoday": 0
-        }
-      },
+      "connection": http,  // 链接协议只有公开有
+      "proType": 1,  // 公开1、私有2
+    },{  
        "id": 1407,
-       name:"私有的产品"
-
+       title:"私有的产品"
+       proType:"2" 公开1、私有2
+       sensordata_count:"1" 传感器数量
+       device_count:"1" 设备数量
+       event_count:"1" 事件数量
+       member_count:"1" 成员数量
+     
     }...]  // 产品详细信息
 }
 ```
