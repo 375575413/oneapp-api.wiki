@@ -682,7 +682,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
     "items": [
       {
         "uuid": "83d4d0ff-d658-3524-b1f7-615e37f667ce", // 事件UUID
-        "level": "DEBUG",   //事件级别
+        "level": "DEBUG",   //事件类型
         "status": "READED",  //阅读状态，UNREAD|READED
         "device_id": 225106, //设备ID
         "at": "2017-01-11 16:56:32", //上传时间
