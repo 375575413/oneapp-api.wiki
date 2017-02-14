@@ -278,8 +278,10 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
     page_size:20，
     status:"success"，
     total_count:"2" ,
+    "pub_total_count": 9,  // 所有公有产品总数
+    "ee_total_count": 6,   // 所有私有产品总数
     data: [{// 公开产品
-         "id": 1407,
+      "id": 1407,
       "title": "又是一个产品",
       "device_count": 0,  // 设备总数
       "app_count": "0",  // 应用数
@@ -287,6 +289,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
       "total_trigger": 0 // 触发器数
       "connection": http,  // 链接协议只有公开有
       "proType": 1,  // 公开1、私有2
+      "dataPortTotal"：111  // 公有产品数据点数总和
     },{  
        "id": 1407,
        title:"私有的产品"
@@ -661,8 +664,8 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 
 | 参数名称  | 说明 |
 | ------------- | :-----:      |
-| product_id  | 私有产品ID，必须 |
-| device_id | 设备ID，必须 |
+| pid  | 私有产品ID，必须 |
+| did | 设备ID，必须 |
 | page | 当前页, 默认1 |
 | page_size | 每一页查询的数量，默认20 |
 
@@ -690,10 +693,12 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
       },
 	  ......
     ],
-    "total_count": 7, //事件列表总数
-	"data_count": 7,  //返回列表数
-    "page": 1,        //当前页
-    "page_size": 20   //页大小
+    "page_info": {
+      "total_count": 7, //事件列表总数
+      "data_count": 7,  //返回列表数
+      "page": 1,        //当前页
+      "page_size": 20   //页大小
+    }
   }
 }
 ```
@@ -710,8 +715,8 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 
 | 参数名称  | 说明 |
 | ------------- | :-----:      |
-| product_id  | 私有产品ID，必须 |
-| device_id | 设备ID，必须 |
+| pid  | 私有产品ID，必须 |
+| did | 设备ID，必须 |
 | event_uuid | 事件UUID，必须 |
 
 返回值
@@ -776,7 +781,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 
 | 参数名称  | 说明 |
 | ------------- | :-----:      |
-| product_id  | 私有产品ID，必须 |
+| pid  | 私有产品ID，必须 |
 | page | 当前页, 默认1 |
 | page_size | 每一页查询的数量，默认20 |
 
@@ -818,10 +823,12 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
       },
 	  ......
     ],
-    "total_count": 7, //事件列表总数
-	"data_count": 7,  //返回列表数
-    "page": 1,        //当前页
-    "page_size": 20   //页大小
+    "page_info": {
+      "total_count": 7, //事件列表总数
+      "data_count": 7,  //返回列表数
+      "page": 1,        //当前页
+      "page_size": 20   //页大小
+    }
   }
 }
 ```
@@ -838,8 +845,8 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 
 | 参数名称  | 说明 |
 | ------------- | :-----:      |
-| product_id  | 私有产品ID，必须 |
-| device_id | 设备ID，必须 |
+| pid  | 私有产品ID，必须 |
+| did | 设备ID，必须 |
 | page | 当前页, 默认1 |
 | page_size | 每一页查询的数量，默认20 |
 
@@ -895,10 +902,12 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
       },
       ......
     ],
-    "total_count": 2,  //传感器数据列表总数
-    "data_count": 2,   //返回列表数
-    "page": 1,         //当前页
-    "page_size": 20    //页大小
+    "page_info": {
+      "total_count": 2,  //传感器数据列表总数
+      "data_count": 2,   //返回列表数
+      "page": 1,         //当前页
+      "page_size": 20    //页大小
+    }
   }
 }
 ```
@@ -915,7 +924,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 
 | 参数名称  | 说明 |
 | ------------- | :-----:      |
-| product_id  | 私有产品ID，必须 |
+| pid  | 私有产品ID，必须 |
 | limit | 数量限制，默认20 |
 
 产品对应的传感器上报数据量可能非常大，不能查全部数据，APP端展示最新20条即可。
@@ -991,7 +1000,9 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 }
 ```
 
-### 私有产品-设备列表
+### 私有产品-设备列表 
+
+对应功能：[产品列表（主页）-> 产品--私有 -> 产品-设备（私有）]
 
 URL: `/private/product/device`
 
@@ -1003,8 +1014,9 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 
 | 参数名称  | 说明 |
 | ------------- | :-----:      |
-| product_id  | 私有产品ID，必须 |
-| limit | 最大查询数量，默认20 |
+| pid  | 私有产品ID，必须 |
+| page | 设备通知当前页, 默认1 |
+| page_size | 每一页通知查询的数量，默认20 |
 
 返回值
 
@@ -1032,17 +1044,23 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
     "group_count": 0,
     "created_time": "2017-01-05 10:53:48" //创建时间
   },
-  "data": [
-    {
-      "online": false,   //是否在线
-      "device_id": 225106,   //设备ID
-      "modified_time": "2017-01-12 10:30:39",  // 更新时间
-      "registered_time": "2017-01-06 09:45:51"  // 注册时间
-    },
-    ..........
-  ],
-  "limit": 20,   //列表最大返回数量
-  "data_count": 5  //返回列表数量
+  "data": {
+    "device": [
+      {
+        "online": false,   //是否在线
+        "device_id": 225106,   //设备ID
+        "modified_time": "2017-01-12 10:30:39",  // 更新时间
+        "registered_time": "2017-01-06 09:45:51"  // 注册时间
+      },
+      ......
+    ],
+    "page_info": {
+      "data_count": 2,   //返回列表数量
+      "total_count": 2,  //设备总数
+      "page": "1",        //当前页
+      "page_size": "20"   //分页大小
+    }
+  }
 }
 ```
 
@@ -1058,8 +1076,8 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 
 | 参数名称  | 说明 |
 | ------------- | :-----:      |
-| product_id  | 私有产品ID，必须 |
-| device_id  | 设备ID，必须 |
+| pid  | 私有产品ID，必须 |
+| did  | 设备ID，必须 |
 | page | 设备通知当前页, 默认1 |
 | page_size | 每一页通知查询的数量，默认20 |
 
@@ -1117,10 +1135,12 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
       },
       ......
     ],
-    "total_count": 6,
-    "data_count": 6,
-    "page": 1,
-    "page_size": 20
+    "page_info": {
+      "total_count": 6,
+      "data_count": 6,
+      "page": 1,
+      "page_size": 20
+    }
   }
 }
 ```
@@ -1137,8 +1157,8 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 
 | 参数名称  | 说明 |
 | ------------- | :-----:      |
-| product_id  | 私有产品ID，必须 |
-| device_id  | 设备ID，必须 |
+| pid  | 私有产品ID，必须 |
+| did  | 设备ID，必须 |
 | page | 当前页, 默认1 |
 | page_size | 每一页查询的数量，默认20 |
 
@@ -1164,10 +1184,12 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
       },
       ......
     ],
-    "total_count": 3,
-    "data_count": 3,
-    "page": 1,
-    "page_size": 20
+    "page_info": {
+      "total_count": 3,
+      "data_count": 3,
+      "page": 1,
+      "page_size": 20
+    }
   }
 }
 ```
@@ -1184,8 +1206,8 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 
 | 参数名称  | 说明 |
 | ------------- | :-----:      |
-| product_id  | 私有产品ID，必须 |
-| device_id  | 设备ID，必须 |
+| pid  | 私有产品ID，必须 |
+| did  | 设备ID，必须 |
 | notification_uuid  | 通知UUID，必须 |
 
 返回值
@@ -1250,7 +1272,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 
 | 参数名称  | 说明 |
 | ------------- | :-----:      |
-| product_id  | 私有产品ID，必须 |
+| pid  | 私有产品ID，必须 |
 | page | 当前页, 默认1 |
 | page_size | 每一页查询的数量，默认20 |
 
@@ -1311,10 +1333,12 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
       },
 	  ......
     ],
-	"total_count": 2,  //团队成员数据列表总数
-    "data_count": 2,   //返回列表数
-    "page": 1,         //当前页
-    "page_size": 20    //页大小
+    "page_info": {
+      "total_count": 2,  //团队成员数据列表总数
+      "data_count": 2,   //返回列表数
+      "page": 1,         //当前页
+      "page_size": 20    //页大小
+    }
   }
 }
 ```
@@ -1349,6 +1373,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
         "_id": "58805e74686bb7247b60c5ab",  // 触发器信息ID
         "value": 54,                  // 触发器值
         "did": 237192,               // 设备ID
+        "device_name": "打印机",    //设备名称
         "tid": 546,                  // 触发器ID
         "product_name": "共有产品",  // 产品名称
         "product_id": 1453,         // 产品ID
@@ -1367,10 +1392,12 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
       },
       ......
     ],
-    "page": "1",        //当前页
-    "page_size": "20",  //页大小
-    "total_count": 10,  //团队成员数据列表总数
-    "data_count": 10   //返回列表数
+    "page_info": {
+      "page": "1",        //当前页
+      "page_size": "20",  //页大小
+      "total_count": 10,  //团队成员数据列表总数
+      "data_count": 10   //返回列表数
+    }
   }
 }
 ```
@@ -1415,10 +1442,12 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
       },
       ......
     ],
-    "total_count": 2,    //设备总数
-    "data_count": 2,     //返回设备数
-    "page": "1",         //当前页
-    "page_size": "20"    //分页大小
+    "page_info": {
+      "total_count": 2,    //设备总数
+      "data_count": 2,     //返回设备数
+      "page": "1",         //当前页
+      "page_size": "20"    //分页大小
+    }
   }
 }
 ```
@@ -1515,11 +1544,13 @@ METHON : GET
    "code": 0,　　//错误号，0表示请求成功，非0表示失败
    "msg": "succ"　 // 失败有具体错误说明
    "data": {
+           "thumb_severs": "http://upfiles.heclouds.com", //设备头像服务地址
            "device": [
                {
                    "did": 123,　　//设备id
                    "device_name": "设备名",   //设备名
                    "thumb": "http://xxxx",   //设备logo地址
+                   "create_time" : "1483601023000"  //创建时间
                },{}...
            ]
            "page_info": {
@@ -1550,10 +1581,11 @@ METHOD : GET
     "data": {
             "trigger":[
                 {
+                    "create_time" : "1484295397000"  //触发器创建时间
                     "id": 1234,　　//触发器id
                     "title": "一碰就触发的触发器",　　//触发器名称
                     "ds_name" ： "数据流名称"，  //数据流名称
-                    "devices"[   //当设备为全部设备时，返回字符串'所有设备'
+                    "device_name"[   //当设备为全部设备时，返回空数组'
                         //该触发器关联的设备，最多显示20个
                         {
                             "did": 1234,　//设备范围id
@@ -1580,7 +1612,7 @@ METHON : GET
 | 参数名称 | 说明 |
 | --- | --- |
 | pid | 产品id(必须) |
-| did | 设备id(必须) |
+| tid | 触发器id(必须) |
 | page | 分页参数，默认为1（可选）|
 | page_size | 分页大小,默认为10（可选）|
 
@@ -1590,7 +1622,7 @@ METHON : GET
 {
      "code": 0,　　//错误号，0表示请求成功，非0表示失败
      "msg": "succ"　 // 失败有具体错误说明
-     data : {
+     "data" : {
          "page_info": {
                      "page": 1,  //当前页码
                      "page_size": 10,  //当前页码大小
@@ -1662,8 +1694,8 @@ METHODM : GET
          "data": {
              "refapp": [
                  {
-                     "app_id": 11, //应用id
-                     "app_name": "应用名称",
+                     "id": 11, //应用id
+                     "name": "应用名称",
                  },{...}...
              ],
              "page_info": {
@@ -1721,7 +1753,8 @@ METHON : GET
     "data": {
             "datastream": [
                 {
-                    "id": "streamxxxx", //数据流id
+                    "name": "streamxxxx", //数据流id
+                    "create_time" : "1484796343000"
                 },{}....
             ],
             "page_info": {
@@ -1753,7 +1786,8 @@ METHOD : GET
     "data": {
             "datastream": [
                 {
-                    "id": "streamxxxx", //数据流id
+                    "name": "streamxxxx", //数据流id
+                    "create_time" : "1484796343000"
                 },{}....
             ],
             "page_info": {
@@ -1776,6 +1810,7 @@ METHOD : GET
 | pid | 产品id(必须) |
 | page | 分页参数，默认为1（可选） |
 | page_size | 分页大小，默认为20（可选） |
+| app_type | 应用类型（可选），默认为独立应用，-1为独立应用，0为所有应用，1为模板应用 |
 
 返回值
 ```text
@@ -1786,7 +1821,9 @@ METHOD : GET
         app_list :[
         {
             "id" : "8829",  //应用id
-            "name" : "dhasjkldjask" //应用名称
+            "name" : "dhasjkldjask" , //应用名称
+            "create_time" : "1484705347000" , //创建时间
+            "type": "1"   //1为模板应用，-1为独立应用
         }{……}
         ] ,
         page_info : {
