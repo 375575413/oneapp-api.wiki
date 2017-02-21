@@ -318,6 +318,8 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 | 参数名称       | 说明       |
 | ------------- | :-----:    |
 | type| 收藏类型   |
+| page| 当前页数，可选   |
+| page_size| page_size 每页显示数，可选   |
 
 返回值
 
