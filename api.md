@@ -67,7 +67,7 @@ METHOD: POST
 
 ### 发送手机验证码
 
-URL: `/sendSmsCode`
+URL: `/send_sms_code`
 
 METHOD: POST
 
@@ -90,7 +90,7 @@ METHOD: POST
 
 ### 找回密码第一步验证手机验证码
 
-URL: `/user/checkResetCode`
+URL: `/user/check_sms_code`
 
 METHOD: POST
 
@@ -114,7 +114,7 @@ METHOD: POST
 
 ### 找回密码第二步，设置新密码
 
-URL: `/user/resetPassword`
+URL: `/user/reset_password`
 
 METHOD: POST
 
@@ -140,7 +140,7 @@ METHOD: POST
 
 ### 获取个人资料
 
-URL: `/user/getInfo`
+URL: `/user/get_info`
 
 METHOD: POST
 
@@ -185,7 +185,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 
 ### 修改个人资料
 
-URL: `/user/editInfo`
+URL: `/user/edit_info`
 
 METHOD: POST
 
@@ -214,7 +214,7 @@ detail中可包括以下参数{nickname：'',avatar:'', tel: '', email:''}
 
 ### 上传图片
 
-URL: `/user/editIcon`
+URL: `/user/edit_icon`
 
 METHOD: POST
 
