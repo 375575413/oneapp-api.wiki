@@ -282,13 +282,15 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
     "ee_total_count": 6,   // 所有私有产品总数
     data: [{// 公开产品
       "id": 1407,
+      create_time_stamp:1482715367000
+      created_time:"2016-12-26 09:22:47"
       "title": "又是一个产品",
       "device_count": 0,  // 设备总数
       "app_count": "0",  // 应用数
       "apikey_count": 1,  // appkey数
       "total_trigger": 0 // 触发器数
       "connection": http,  // 链接协议只有公开有
-      "proType": 1,  // 公开1、私有2
+      "pro_type": 1,  // 公开1、私有2
       "dataPortTotal"：111  // 公有产品数据点数总和
     },{  
        "id": 1407,
@@ -319,7 +321,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 | ------------- | :-----:    |
 | type| 收藏类型   |
 | page| 当前页数，可选   |
-| page_size| page_size 每页显示数，可选   |
+| page_size| 每页显示数，可选   |
 
 返回值
 
@@ -327,19 +329,24 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 {
     "code": 0,    //错误号，0表示请求成功，非0表示失败
     "msg": "succ"，  // 失败有具体错误说明  
-    data: [{
-      "id": 950,
-      "uc_id": 32454,
-      "favo_type": 3,
-      "create_time": "2016-12-20T09:06:51.000Z",
       "data": {
-        "obj_id": 8824
-      },
-      "detail": {    // 具体收藏的信息，设计中只有（应用、设备）名字，所有暂时只提供名字
-        "id": "8824",
-        "name": "花都不得了"
+    "items": [
+      {
+        "id": 950,
+        "uc_id": 32454,
+        "favo_type": 3,
+        "name": "花都不得了",
+        "obj_id": 8824,
+        "create_time": 1482224811000
       }
-    },{}...]  // 详细信息
+    ],
+    "page_info": {
+      "total_count": 2,
+      "data_count": 2,
+      "page": 1,
+      "page_size": 20
+    }
+  }
 }
 ```
 
@@ -647,7 +654,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 {
     "code": 0,    //错误号，0表示请求成功，非0表示失败
     "msg": "succ"，  // 失败有具体错误说明  
-    "insertRet": {
+    "data": {
        "": "761"   //成功返回评论编号
      }  // 详细信息
 }
@@ -677,20 +684,15 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 {
   "code": 0,    //错误号，0表示请求成功，非0表示失败
   "msg": "succ",  // 失败有具体错误说明  
-  "device": {     //设备信息
-    "online": true,  //是否在线
-    "modify_time": "2017-01-12 09:04:04",  //变更时间
-    "created_time": "2017-01-06 09:45:51", //接入时间
-    "device_id": "225106"  //设备ID
-  },
   "data": {
     "items": [
       {
         "uuid": "83d4d0ff-d658-3524-b1f7-615e37f667ce", // 事件UUID
-        "level": "DEBUG",   //事件类型
+        "level": "DEBUG",   //事件级别
         "status": "READED",  //阅读状态，UNREAD|READED
-        "device_id": 225106, //设备ID
+        "did": 225106, //设备ID
         "at": "2017-01-11 16:56:32", //上传时间
+        "at_timestamp": 1484188293000, //上传时间毫秒数
         "schema_id": 1889 //事件模型ID
       },
 	  ......
@@ -731,7 +733,9 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
     "online": true,  //是否在线
     "modify_time": "2017-01-12 09:04:04",  //变更时间
     "created_time": "2017-01-06 09:45:51", //接入时间
-    "device_id": "225106"  //设备ID
+    "modify_timestamp": 1484557665000,     //变更时间毫秒数
+    "created_timestamp": 1484188269000,    //接入时间毫秒数
+    "did": "225106"  //设备ID
   },
   "data": {
     "schema": { // 模型
@@ -793,34 +797,15 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 {
   "code": 0,    //错误号，0表示请求成功，非0表示失败
   "msg": "succ",  // 失败有具体错误说明  
-  "product": { // 产品信息
-    "id": 1429,               //产品ID
-    "name": "汽车净化系统",  // 产品名称
-    "description": "自动净化车内环境", //产品描述
-    "status": "UNVERIFIED",
-    "favourite": false,
-    "process": 1,
-    "category": "E0107",
-    "industry": 2,
-    "os": "Android",
-    "carrier": "1",
-    "connection": 1,
-    "protocol": 1,
-    "rgcode": "NEIY2eJnXftqdBiq",
-    "sb_rgcode": "SEycdpYm9SZjKOJd",
-    "device_current_count": 1,
-    "device_limit_count": 5000,
-    "group_count": 0,
-    "created_time": "2017-01-05 10:53:48" //创建时间
-  },
   "data": {
     "items": [
       {
         "uuid": "83d4d0ff-d658-3524-b1f7-615e37f667ce", // 事件UUID
         "level": "DEBUG",   //事件级别
         "status": "READED",  //阅读状态，UNREAD|READED
-        "device_id": 225106, //设备ID
+        "did": 225106, //设备ID
         "at": "2017-01-11 16:56:32", //上传时间
+        "at_timestamp": 1484188293000, //上传时间毫秒数
         "schema_id": 1889 //事件模型ID
       },
 	  ......
@@ -862,12 +847,15 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
     "online": true,  //是否在线
     "modify_time": "2017-01-12 09:04:04",  //变更时间
     "created_time": "2017-01-06 09:45:51", //接入时间
-    "device_id": "225106"  //设备ID
+    "modify_timestamp": 1484557665000,     //变更时间毫秒数
+    "created_timestamp": 1484188269000,    //接入时间毫秒数
+    "did": "225106"  //设备ID
   },
   "data": {
     "items": [
       {
         "at": "2017-01-12 10:31:56",  // 上报时间
+        "at_timestamp": 1484188316000  //上报时间毫秒数
         "body": {   //  上报数据
           "multsand1": "333",   //不能为空的字段数据
           "multsand2": {        //可为空的字段数据
@@ -955,11 +943,13 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
     "device_current_count": 1,
     "device_limit_count": 5000,
     "group_count": 0,
-    "created_time": "2017-01-05 10:53:48"
+    "created_time": "2017-01-05 10:53:48",  //创建时间
+    "created_timestamp": 1483584828000      //创建时间毫秒数
   },
   "data": [
     {
       "at": "2017-01-12 10:31:56",  // 上报时间
+      "at_timestamp": 1484188316000, // 上报时间毫秒数
       "body": {   //  上报数据
           "multsand1": "333",   //不能为空的字段数据
           "multsand2": {        //可为空的字段数据
@@ -993,7 +983,7 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
           "namespace": "com.onenet.regina.p1429.t4"
       },
       "schema_id": 1900,
-      "device_id": 237184    //设备ID
+      "did": 237184    //设备ID
     },
 	........
   ],
@@ -1044,15 +1034,16 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
     "device_current_count": 1,
     "device_limit_count": 5000,
     "group_count": 0,
-    "created_time": "2017-01-05 10:53:48" //创建时间
+    "created_time": "2017-01-05 10:53:48", //创建时间
+    "created_timestamp": 1483584828000     //创建时间毫秒数
   },
   "data": {
     "device": [
       {
         "online": false,   //是否在线
-        "device_id": 225106,   //设备ID
-        "modified_time": "2017-01-12 10:30:39",  // 更新时间
-        "registered_time": "2017-01-06 09:45:51"  // 注册时间
+        "did": 225106,   //设备ID
+        "modified_time": 1484188239000,  // 更新时间
+        "registered_time": 1483667151000  // 注册时间
       },
       ......
     ],
@@ -1095,7 +1086,9 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
     "online": true,  //是否在线
     "modify_time": "2017-01-12 09:04:04",  //变更时间
     "created_time": "2017-01-06 09:45:51", //接入时间
-    "device_id": "225106"  //设备ID
+    "modify_timestamp": 1484557665000,     //变更时间毫秒数
+    "created_timestamp": 1484188269000,    //接入时间毫秒数
+    "did": "225106"  //设备ID
   },
   "profile": {  //设备档案
     "schema": {
@@ -1133,6 +1126,8 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
         "uuid": "a8bff00d-74d1-4079-92ad-57e0a4a5b84a",  //通知UUID
         "created_time": "2017-01-12 14:24:59",       //创建或发送时间
         "acked_time": "2017-01-12 14:25:05",         //
+        "created_timestamp": 1484202299000,          //创建时间毫秒数
+        "acked_timestamp": 1484202305000,            //
         "confirm_time": null                         // 确认时间
       },
       ......
@@ -1174,7 +1169,9 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
     "online": true,  //是否在线
     "modify_time": "2017-01-12 09:04:04",  //变更时间
     "created_time": "2017-01-06 09:45:51", //接入时间
-    "device_id": "225106"  //设备ID
+    "modify_timestamp": 1484557665000,     //变更时间毫秒数
+    "created_timestamp": 1484188269000,    //接入时间毫秒数
+    "did": "225106"  //设备ID
   },
   "data": {
     "items": [
@@ -1182,6 +1179,8 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
         "uuid": "2720fd81-96d2-40c0-8a14-aaa1816dc04c",  //通知UUID
         "created_time": "2017-01-11 15:26:23",      //创建或发送时间
         "acked_time": "2017-01-11 15:26:34",        //
+        "created_timestamp": 1484202299000,          //创建时间毫秒数
+        "acked_timestamp": 1484202305000,            //
         "confirm_time": null                        //确认时间
       },
       ......
@@ -1222,7 +1221,9 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
     "online": true,  //是否在线
     "modify_time": "2017-01-12 09:04:04",  //变更时间
     "created_time": "2017-01-06 09:45:51", //接入时间
-    "device_id": "225106"  //设备ID
+    "modify_timestamp": 1484557665000,     //变更时间毫秒数
+    "created_timestamp": 1484188269000,    //接入时间毫秒数
+    "did": "225106"  //设备ID
   },
   "data": {
     "schema": { //模型
@@ -1284,54 +1285,15 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
 {
   "code": 0,    //错误号，0表示请求成功，非0表示失败
   "msg": "succ",  // 失败有具体错误说明  
-  "product": { // 产品信息
-    "id": 1429,               //产品ID
-    "name": "汽车净化系统",  // 产品名称
-    "description": "自动净化车内环境", //描述
-    "status": "UNVERIFIED",
-    "favourite": false,
-    "process": 1,
-    "category": "E0107",
-    "industry": 2,
-    "os": "Android",
-    "carrier": "1",
-    "connection": 1,
-    "protocol": 1,
-    "rgcode": "NEIY2eJnXftqdBiq",
-    "sb_rgcode": "SEycdpYm9SZjKOJd",
-    "device_current_count": 1,
-    "device_limit_count": 5000,
-    "group_count": 0,
-    "created_time": "2017-01-05 10:53:48" //创建时间
-  },
   "data": {
-    "items": [
+    "members": [
       {
         "user_id": 37564,   //用户ID
-        "role": "ADMIN",    //角色
-        "accepted": true,
-        "data": {
-          "id": 37564,
-          "username": "yuz",               //用户名
-          "email": "zhuchunyu_14a@163.com", //邮箱
-          "tel": null,
-          "tel_app": null,
-          "nickname": "google",           //昵称
-          "avatar": "http://www.onenetv3.com/passport/static/files/image_cliper/default-200.jpg",
-          "user_type": 1,
-          "status": "{\"APP\": 0, \"ONENET\": 0}",
-          "tags": "[]",
-          "detail": "{\"addr\": \"无\", \"user_addr\": \"重庆市 江北区\"}",
-          "reg_time": "2017-01-05 10:38:11",
-          "reg_ip": "192.168.8.57",
-          "reg_from": 1,
-          "reg_way": 2,
-          "last_login_time": null,
-          "last_login_ip": null,
-          "find_skey": null,
-          "find_time": null,
-          "uc_id": 37564
-        }
+        "role": "ADMIN",    //角色  SUPER_ADMIN-超级管理员|ADMIN-管理员|DEVELOPER-开发者|MAINTAINER-运维师|MONITOR-观察着|UNKNOWN-未知
+        "username": "yuz",               //用户名
+        "nickname": "google",           //昵称
+        "avatar": "http://www.onenetv3.com/passport/static/files/image_cliper/default-200.jpg",
+        "accepted": true
       },
 	  ......
     ],
@@ -1372,23 +1334,26 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
     "items": [
       {
         "at": "2017-01-19 14:36:31",       // 触发时间
-        "_id": "58805e74686bb7247b60c5ab",  // 触发器信息ID
+        "at_timestamp": 1487056852000,     //触发时间戳
+        "id": "58805e74686bb7247b60c5ab",  // 触发器信息ID
         "value": 54,                  // 触发器值
         "did": 237192,               // 设备ID
         "device_name": "打印机",    //设备名称
+        "trigger_name": "触发器",   //触发器名称
         "tid": 546,                  // 触发器ID
         "product_name": "共有产品",  // 产品名称
-        "product_id": 1453,         // 产品ID
+        "pid": 1453,         // 产品ID
         "data_type": "trigger"      // 数据类型 触发器数据
       },
       {
         "uuid": "17499843-c4f0-3d34-96e3-5a97197b4875",   // 事件UUID
         "level": "DEBUG",                              // 事件级别
         "status": "READED", 
-        "device_id": 237184,        // 设备ID
+        "did": 237184,        // 设备ID
         "at": "2017-01-12 10:31:33",  // 触发时间
+        "at_timestamp": 1483667190000, // 触发时间戳
         "schema_id": 1899, 
-        "product_id": 1429,        // 产品ID
+        "pid": 1429,        // 产品ID
         "product_name": "汽车净化系统",   // 产品名称
         "data_type": "device"          // 数据类型 事件数据
       },
@@ -1440,13 +1405,14 @@ header：{token: '登录时返回的 token，附带在 header 里面作为登录
         "device_current_count": 2,
         "device_limit_count": 5000,
         "group_count": 0,
-        "created_time": "2017-01-05 10:53:48"
+        "created_time": "2017-01-05 10:53:48",  //创建时间
+        "created_timestamp": 1483584828000      //创建时间戳
       },
       ......
     ],
     "page_info": {
-      "total_count": 2,    //设备总数
-      "data_count": 2,     //返回设备数
+      "total_count": 2,    //产品总数
+      "data_count": 2,     //返回产品数
       "page": "1",         //当前页
       "page_size": "20"    //分页大小
     }
@@ -1636,6 +1602,8 @@ METHON : GET
                          "device_name": "设备名称",  //设备名称
                          "at_time": "2016-12-12 12:12:12",  //触发时间
                          "value": "666", //触发值
+                         "create_time" : 1487056304000 , //触发时间时间搓
+                         "trigger_name" : "23" , //触发器名称
                      },
                      {}...
                  ]
@@ -1684,9 +1652,11 @@ METHODM : GET
 
 | 参数名称 | 说明 |
 | --- | --- |
+| pid | 产品id(必须) |
 | did | 设备id(必须) |
 | page | 分页参数，默认为1（可选）|
 | page_size | 分页大小，默认为10（可选）|
+| app_type | 应用类型，默认为-1,1表示模板应用 |
 
 返回值
 ```text
@@ -1697,7 +1667,9 @@ METHODM : GET
              "refapp": [
                  {
                      "id": 11, //应用id
-                     "name": "应用名称",
+                     "name": "应用名称" ,  //应用名称
+                     "create_time" : 1484705347000,  //创建时间 
+                     "app_type" : -1 //-1表示关联应用，1表示关联模板应用
                  },{...}...
              ],
              "page_info": {
@@ -1719,6 +1691,7 @@ METHOD : GET
 | 参数名称 | 说明 |
 | --- | --- |
 | app_id | 应用id(必须) |
+| app_type | 应用类型-1为独立应用，1为模板应用（必需） |
 
 返回值
 ```text
@@ -1829,8 +1802,8 @@ METHOD : GET
         }{……}
         ] ,
         page_info : {
-            page : 1 ,   //当前页码
-            page_size : 20 , //当前分页大小
+            "page" : 1 ,   //当前页码
+            "page_size" : 20 , //当前分页大小
             "total_count": "2"  //总数
         }
     }
